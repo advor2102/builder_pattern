@@ -24,41 +24,37 @@ type Computer struct {
 // Instead of passing many parameters into a constructor,
 // we can set them gradually using chained method calls.
 type ComputerBuilder struct {
-	cpu    string
-	gpu    string
-	ram    int
-	ssd    int
-	screen string
+	computer Computer
 }
 
 // SetCPU sets the CPU type.
 // Returns *ComputerBuilder to allow method chaining.
 func (b *ComputerBuilder) SetCPU(cpu string) *ComputerBuilder {
-	b.cpu = cpu
+	b.computer.CPU = cpu
 	return b
 }
 
 // SetGPU sets the GPU type.
 func (b *ComputerBuilder) SetGPU(gpu string) *ComputerBuilder {
-	b.gpu = gpu
+	b.computer.GPU = gpu
 	return b
 }
 
 // SetRAM sets the RAM size.
 func (b *ComputerBuilder) SetRAM(ram int) *ComputerBuilder {
-	b.ram = ram
+	b.computer.RAM = ram
 	return b
 }
 
 // SetSSD sets the SSD storage size.
 func (b *ComputerBuilder) SetSSD(ssd int) *ComputerBuilder {
-	b.ssd = ssd
+	b.computer.RAM = ssd
 	return b
 }
 
 // SetScreen sets the screen type.
 func (b *ComputerBuilder) SetScreen(screen string) *ComputerBuilder {
-	b.screen = screen
+	b.computer.Screen = screen
 	return b
 }
 
@@ -66,11 +62,11 @@ func (b *ComputerBuilder) SetScreen(screen string) *ComputerBuilder {
 // using the values stored in the builder.
 func (b *ComputerBuilder) Build() *Computer {
 	return &Computer{
-		CPU:    b.cpu,
-		GPU:    b.gpu,
-		RAM:    b.ram,
-		SSD:    b.ssd,
-		Screen: b.screen,
+		CPU:    b.computer.CPU,
+		GPU:    b.computer.GPU,
+		RAM:    b.computer.RAM,
+		SSD:    b.computer.SSD,
+		Screen: b.computer.Screen,
 	}
 }
 
