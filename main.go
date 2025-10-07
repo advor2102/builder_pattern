@@ -1,5 +1,7 @@
 package main
 
+import "fmt"
+
 type Computer struct {
 	CPU    string
 	GPU    string
@@ -49,4 +51,27 @@ func (b *ComputerBuilder) Build() *Computer {
 		SSD:    b.ssd,
 		Screen: b.screen,
 	}
+}
+
+func main() {
+	builder := &ComputerBuilder{}
+
+	gamingPC := builder.
+		SetCPU("Intel Core i9").
+		SetGPU("NVIDIA RTX 4080").
+		SetRAM(32).
+		SetSSD(2000).
+		SetScreen("4K OLED").
+		Build()
+
+	officePC := builder.
+		SetCPU("Intel Core i5").
+		SetGPU("Integrated").
+		SetRAM(16).
+		SetSSD(512).
+		SetScreen("FullHD").
+		Build()
+
+	fmt.Printf("Gaming PC: %+v\n", gamingPC)
+	fmt.Printf("Office PC: %+v\n", officePC)
 }
